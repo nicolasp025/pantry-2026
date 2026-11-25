@@ -85,24 +85,24 @@ en liens profonds.
 
 ### Critères d'acceptation
 
-- [ ] La liste utilise `ListView.builder`, jamais `ListView(children: [...])`
-- [ ] Chaque ligne affiche au minimum le nom, la marque quand elle existe, et la date de
+- [X] La liste utilise `ListView.builder`, jamais `ListView(children: [...])`
+- [X] Chaque ligne affiche au minimum le nom, la marque quand elle existe, et la date de
       péremption quand elle existe
-- [ ] Un nom long tient sur une ligne au maximum, avec troncature `…`, à vérifier sur les biscuits
+- [X] Un nom long tient sur une ligne au maximum, avec troncature `…`, à vérifier sur les biscuits
       Nutella
-- [ ] La recherche « bjorg » renvoie deux produits, « pain » deux produits, « zzz » aucun
-- [ ] Recherche sans résultat : un texte l'indique, la liste n'est pas simplement vide
-- [ ] Le balayage d'une ligne retire le produit du stock, et une `SnackBar` le confirme
-- [ ] Après un retrait, la liste ne conserve aucune ligne fantôme et aucune exception n'apparaît
+- [X] La recherche « bjorg » renvoie deux produits, « pain » deux produits, « zzz » aucun
+- [X] Recherche sans résultat : un texte l'indique, la liste n'est pas simplement vide
+- [x] Le balayage d'une ligne retire le produit du stock, et une `SnackBar` le confirme
+- [X] Après un retrait, la liste ne conserve aucune ligne fantôme et aucune exception n'apparaît
       dans la console
-- [ ] Ouvrir une fiche change l'URL en `/#/product/<code-barres>`, et le bouton **Retour du
+- [X] Ouvrir une fiche change l'URL en `/#/product/<code-barres>`, et le bouton **Retour du
       navigateur** revient à la liste ; `/add`, empilée par `push`, garde l'URL de la liste
-- [ ] `/#/product/3017620422003` collé dans la barre d'adresse ouvre directement la fiche Nutella
-- [ ] `/#/product/0000000000000` affiche un état « produit introuvable », pas une exception
-- [ ] Une URL sans route correspondante affiche un écran, jamais l'écran rouge de debug
-- [ ] Un produit ajouté par `/add` apparaît dans la liste, et le formulaire n'est plus appelé par
+- [X] `/#/product/3017620422003` collé dans la barre d'adresse ouvre directement la fiche Nutella
+- [X] `/#/product/0000000000000` affiche un état « produit introuvable », pas une exception
+- [X] Une URL sans route correspondante affiche un écran, jamais l'écran rouge de debug
+- [x] Un produit ajouté par `/add` apparaît dans la liste, et le formulaire n'est plus appelé par
       un callback
-- [ ] `flutter analyze` ne signale rien
+- [X] `flutter analyze` ne signale rien
 
 ### Points d'attention
 
