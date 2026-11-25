@@ -78,7 +78,7 @@ class _PantryAppState extends State<PantryApp> {
     errorPageBuilder: (context, state) => MaterialPage(
       key: state.pageKey,
       child: Scaffold(
-        body: Center(child: Text('Page not found : ${state.uri}')),
+        body: Center(child: Text('Page introuvable : ${state.uri}')),
       ),
     ),
   );
