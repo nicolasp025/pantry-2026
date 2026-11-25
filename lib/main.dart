@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:pantry/data/mock_products.dart';
 import 'package:pantry/models/product.dart';
+import 'package:pantry/ui/add_product_page.dart';
+import 'package:pantry/ui/product_detail_page.dart';
 import 'package:pantry/ui/stock_page.dart';
 
 void main() => runApp(const PantryApp());
@@ -28,6 +31,57 @@ class PantryApp extends StatefulWidget {
 
 class _PantryAppState extends State<PantryApp> {
   late List<Product> _products = List.of(mockProducts);
+
+  late final GoRouter _router = GoRouter(
+    routes: [
+      GoRoute(
+        path: '/product',
+        pageBuilder: (context, state) => MaterialPage(
+          key: state.pageKey,
+          child: StockPage(
+            products: _products,
+            onProductAdded: addProduct,
+            onProductRemoved: removeProduct,
+          ),
+        ),
+      ),
+
+      GoRoute(
+        path: '/product/add',
+        pageBuilder: (context, state) => MaterialPage(
+          key: state.pageKey,
+          child: AddProductPage(onSubmitted: addProduct),
+        ),
+      ),
+
+      GoRoute(
+        path: '/product/:barcode',
+        pageBuilder: (context, state) {
+          final barcode = state.pathParameters['barcode']!;
+
+          final product = _products
+              .where((p) => p.barcode == barcode)
+              .firstOrNull;
+
+          return MaterialPage(
+            key: state.pageKey,
+            child: product == null
+                ? Scaffold(
+                    appBar: AppBar(),
+                    body: const Center(child: Text('Produit introuvable')),
+                  )
+                : ProductDetailPage(product: product),
+          );
+        },
+      ),
+    ],
+    errorPageBuilder: (context, state) => MaterialPage(
+      key: state.pageKey,
+      child: Scaffold(
+        body: Center(child: Text('Page not found : ${state.uri}')),
+      ),
+    ),
+  );
 
   /// Ajoute un produit au stock, ou remplace celui qui porte le même
   /// code-barres.
@@ -56,21 +110,15 @@ class _PantryAppState extends State<PantryApp> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO(tp-03): remplacer `MaterialApp` par `MaterialApp.router` et
-    // déclarer les trois routes de l'énoncé. Le thème part dans `lib/theme/`
-    // à l'exercice 2.
-    return MaterialApp(
+    // Le thème part dans `lib/theme/` à l'exercice 2.
+    return MaterialApp.router(
       title: 'Pantry',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3F7D58)),
         useMaterial3: true,
       ),
-      home: StockPage(
-        products: _products,
-        onProductAdded: addProduct,
-        onProductRemoved: removeProduct,
-      ),
+      routerConfig: _router,
     );
   }
 }
