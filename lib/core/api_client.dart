@@ -47,7 +47,16 @@ const bool useOfflineMocks = bool.fromEnvironment('PANTRY_OFFLINE');
 /// L'URL de base et les deux intercepteurs sont fournis. Leur ordre compte :
 /// le premier pose les paramètres de panne, le second les lit.
 Dio createDio() {
-  final dio = Dio(BaseOptions(baseUrl: apiBaseUrl));
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: apiBaseUrl,
+      connectTimeout: const Duration(seconds: 5),
+      receiveTimeout: const Duration(seconds: 5),
+      // Les `4xx` sont des réponses du service (un `404` dit « produit
+      // absent ») : le repository les lit. Les `5xx` restent des erreurs.
+      validateStatus: (status) => status != null && status < 500,
+    ),
+  );
 
   dio.interceptors.add(FaultInjectionInterceptor());
   if (useOfflineMocks) {
